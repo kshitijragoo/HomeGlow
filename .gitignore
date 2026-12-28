@@ -1,0 +1,14 @@
+.runtime/
+dist/
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/src/main/res/raw/
+android/app/src/main/res/xml/network_security_config.xml
+__pycache__/
+*.pyc
+*.jks
+*.keystore
+*.key
+*.pem
+.env*

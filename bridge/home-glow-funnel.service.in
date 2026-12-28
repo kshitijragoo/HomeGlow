@@ -1,0 +1,22 @@
+[Unit]
+Description=Publish Home Glow's dedicated Tailscale endpoint
+Wants=home-glow-tailscaled.service home-glow.service
+After=home-glow-tailscaled.service home-glow.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 @PROJECT_ROOT@/bridge/enable_dedicated_funnel.py
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@PROJECT_ROOT@/.runtime
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=default.target

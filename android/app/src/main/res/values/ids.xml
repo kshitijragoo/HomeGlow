@@ -1,0 +1,4 @@
+<resources>
+    <item name="action_more_saturation" type="id"/>
+    <item name="action_less_saturation" type="id"/>
+</resources>

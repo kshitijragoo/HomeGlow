@@ -1,0 +1,22 @@
+[Unit]
+Description=OpenRGB hardware engine for Home Glow (localhost only)
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/env openrgb --noautoconnect --server --server-host 127.0.0.1 --server-port 6742 --config @PROJECT_ROOT@/.runtime/openrgb
+ExecStartPost=/usr/bin/python3 @PROJECT_ROOT@/bridge/wait_openrgb.py
+TimeoutStartSec=40
+Environment=QT_QPA_PLATFORM=offscreen
+Restart=on-failure
+RestartSec=3
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@PROJECT_ROOT@/.runtime
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,30 @@
+[Unit]
+Description=Home Glow dedicated Tailscale node
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+RuntimeDirectory=home-glow-tailscale
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/bin/install -d -m 0700 %h/.local/share/home-glow-tailscale
+ExecStart=/usr/sbin/tailscaled --tun=userspace-networking --state=%h/.local/share/home-glow-tailscale/tailscaled.state --statedir=%h/.local/share/home-glow-tailscale --socket=%t/home-glow-tailscale/tailscaled.sock --port=0
+Restart=always
+RestartSec=5
+UMask=0077
+Nice=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/home-glow-tailscale
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+Environment=GOMEMLIMIT=96MiB
+MemoryMax=192M
+MemorySwapMax=0
+CPUQuota=20%
+TasksMax=128
+
+[Install]
+WantedBy=default.target

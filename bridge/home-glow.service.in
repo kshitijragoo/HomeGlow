@@ -1,0 +1,25 @@
+[Unit]
+Description=Home Glow authenticated home Wi-Fi lighting bridge
+After=network-online.target
+Wants=openrgb-sdk.service
+Wants=home-glow-tailscaled.service
+After=openrgb-sdk.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 @PROJECT_ROOT@/bridge/server.py --config @PROJECT_ROOT@/.runtime/server.json
+WorkingDirectory=@PROJECT_ROOT@
+Restart=on-failure
+RestartSec=10
+UMask=0077
+Environment=QT_QPA_PLATFORM=offscreen
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@PROJECT_ROOT@/.runtime
+# libudev/libusb need netlink to enumerate the ASUS USB controller.
+RestrictAddressFamilies=AF_INET AF_UNIX AF_NETLINK
+
+[Install]
+WantedBy=default.target
